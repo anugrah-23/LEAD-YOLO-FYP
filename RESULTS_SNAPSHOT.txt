@@ -1,0 +1,28 @@
+========================================================================
+LEAD-YOLO  —  REPRODUCTION RESULTS SNAPSHOT
+Model: YOLOv5s-FasterNet + RFCBAMConv + C3_CA  (263 layers, 3,131,478 params, 6.0 GFLOPs)
+Hardware: CPU only (Windows laptop, no NVIDIA GPU)
+Command: venv\Scripts\python.exe val.py --data data/<DS>.yaml --weights weights/lead_yolo_<ds>.pt --img 640 --task test
+Captured live on 2026-06-21
+========================================================================
+
+--- SSDD (test split: 232 images, 546 instances) ---
+            Class   Images  Instances       P       R    mAP50   mAP50-95
+              all      232        546   0.963    0.95    0.983      0.684
+  Paper mAP@0.5 = 0.981   |   Reproduced = 0.983   ->  MATCH
+
+--- HRSID (test split: 1962 images, 5922 instances) ---
+            Class   Images  Instances       P       R    mAP50   mAP50-95
+              all     1962       5922   0.919   0.814    0.907      0.627
+  Paper mAP@0.5 = 0.907   |   Reproduced = 0.907   ->  MATCH
+
+--- SAR-Ship (test split: 11919 images, 15350 instances) ---
+            Class   Images  Instances       P       R    mAP50   mAP50-95
+              all    11919      15350   0.943   0.949    0.975      0.658
+  Paper mAP@0.5 = 0.975   |   Reproduced = 0.975   ->  MATCH
+
+------------------------------------------------------------------------
+Visual outputs per dataset: runs\val\SNAPSHOT_<DS>\
+  PR_curve.png, P_curve.png, R_curve.png, F1_curve.png, confusion_matrix.png,
+  val_batch*_pred.jpg (prediction overlays), val_batch*_labels.jpg (ground truth)
+========================================================================
